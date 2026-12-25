@@ -1,0 +1,22 @@
+name: Bluesky forwarding
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: [self-hosted, macOS]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run forwarding
+        run: |
+          APP="$HOME/actions-runner"
+          mkdir -p "$APP"
+          cp bsky_to_x.py "$APP/"
+          printf '#!/bin/bash\ncd "$(dirname "$0")" && python3 bsky_to_x.py\n' > "$APP/run.command"
+          chmod +x "$APP/run.command"
+          open "$APP/run.command"
