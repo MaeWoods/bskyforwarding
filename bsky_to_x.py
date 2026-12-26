@@ -14,7 +14,8 @@ N_TO_FORWARD=5
 
 def latest_threads(handle: str):
     """Addresses of the first post of your recent posts and threads"""
-    with urlopen(f"{API}{"getAuthorFeed"}?{urlencode({"actor":handle,"filter":"posts_and_author_threads","limit":50})}", timeout=30) as response:
+    params={"actor":handle,"filter":"posts_and_author_threads","limit":50}
+    with urlopen(f"{API}getAuthorFeed?{urlencode(params)}", timeout=30) as response:
         feed = json.load(response)["feed"]
     roots = {}
     for item in feed:
@@ -30,7 +31,8 @@ def latest_threads(handle: str):
 
 def thread_posts(root_uri):
     """The first post plus account's own replies, in time order."""
-    with urlopen(f"{API}{"getPostThread"}?{urlencode({"uri":root_uri,"depth":100})}", timeout=30) as response:
+    params={"uri":root_uri,"depth":100}
+    with urlopen(f"{API}getPostThread?{urlencode(params)}", timeout=30) as response:
         top = json.load(response)["thread"]
     if "post" not in top:  # deleted or blocked
         return []
